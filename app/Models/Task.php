@@ -10,6 +10,7 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
 class Task extends Model
 {
     protected $fillable = [
+        'user_id',
         'project_id',
         'contact_id',
         'title',
@@ -20,10 +21,15 @@ class Task extends Model
     ];
 
     protected $casts = [
-        'status'   => TaskStatus::class,
+        'status' => TaskStatus::class,
         'priority' => TaskPriority::class,
         'due_date' => 'date',
     ];
+
+    public function user(): BelongsTo
+    {
+        return $this->belongsTo(User::class);
+    }
 
     public function project(): BelongsTo
     {

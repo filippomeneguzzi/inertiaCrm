@@ -12,12 +12,18 @@ class Contact extends Model
     protected $fillable = [
         'first_name',
         'last_name',
+        'user_id',
         'company_id',
         'email',
         'phone',
         'job_title',
         'notes',
     ];
+
+    public function user(): BelongsTo
+    {
+        return $this->belongsTo(User::class);
+    }
 
     public function company(): BelongsTo
     {

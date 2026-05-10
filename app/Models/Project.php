@@ -12,6 +12,7 @@ class Project extends Model
 {
     protected $fillable = [
         'name',
+        'user_id',
         'company_id',
         'status',
         'description',
@@ -27,6 +28,11 @@ class Project extends Model
         'start_date' => 'date',
         'end_date'   => 'date',
     ];
+
+    public function user(): BelongsTo
+    {
+        return $this->belongsTo(User::class);
+    }
 
     public function company(): BelongsTo
     {
